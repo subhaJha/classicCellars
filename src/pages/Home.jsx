@@ -101,7 +101,7 @@ export default function Home() {
                   Eastern India's Trusted Liquor Consultancy
                 </motion.span>
                 <motion.h1 variants={fadeUp} className="hero-title">
-                  East India Spirits
+                  Classic Cellars
                 </motion.h1>
                 <motion.p className="subtitle" variants={fadeUp}>
                   Sales & marketing consultancy built for liquor brands
@@ -204,7 +204,7 @@ export default function Home() {
                   and sustained growth.
                 </h2>
                 <p>
-                  East India Spirits is a specialized sales and marketing
+                  Classic Cellars is a specialized sales and marketing
                   consultancy dedicated to the alcoholic beverage industry.
                   We help liquor brands enter, grow, and sustain themselves
                   in highly regulated Eastern Indian markets.
@@ -324,7 +324,7 @@ export default function Home() {
               >
                 <h3>Looking to expand your brand?</h3>
                 <p>
-                  Let East India Spirits handle your sales, compliance, and
+                  Let Classic Cellars handle your sales, compliance, and
                   market execution across Eastern India.
                 </p>
               </motion.div>

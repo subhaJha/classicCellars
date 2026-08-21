@@ -91,54 +91,7 @@ export default function Brands() {
       {/* BRAND SHOWCASES */}
       <section className="brands-section">
         <Container>
-          {brands.map((brand, i) => (
-            <motion.div
-              key={brand.key}
-              className={`brand-row ${i % 2 === 1 ? "reversed" : ""}`}
-              style={{ "--brand-accent": brand.accent }}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-            >
-              <div className="brand-row-glow" />
-
-              <Row className="align-items-center g-5">
-                <Col md={6}>
-                  <motion.div
-                    className="brand-image-frame"
-                    initial={{ opacity: 0, scale: 0.92 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-                    whileHover={{ scale: 1.03 }}
-                  >
-                    <img
-                      src={brand.image}
-                      alt={brand.name}
-                      className="brand-image"
-                      loading="lazy"
-                    />
-                  </motion.div>
-                </Col>
-
-                <Col md={6}>
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
-                  >
-                    <span className="brand-category">{brand.category}</span>
-                    <h3 className="brand-name">{brand.name}</h3>
-                    <p className="brand-description">{brand.desc}</p>
-                  </motion.div>
-                </Col>
-              </Row>
-            </motion.div>
-          ))}
-
-          {/* MACALLAN — featured showcase with gallery */}
+          {/* MACALLAN — featured showcase with gallery, now first */}
           <motion.div
             className="brand-row macallan-row"
             initial={{ opacity: 0, y: 40 }}
@@ -149,7 +102,7 @@ export default function Brands() {
             <div className="brand-row-glow macallan-glow" />
 
             <Row className="align-items-center g-5">
-              <Col md={6}>
+              <Col md={6} className="order-md-1">
                 <motion.div
                   className="macallan-showcase"
                   initial={{ opacity: 0, scale: 0.92 }}
@@ -194,8 +147,9 @@ export default function Brands() {
                 </motion.div>
               </Col>
 
-              <Col md={6}>
+              <Col md={6} className="order-md-2">
                 <motion.div
+                  className="brand-text-block"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
@@ -217,6 +171,58 @@ export default function Brands() {
               </Col>
             </Row>
           </motion.div>
+
+          {/* REMAINING BRANDS — continue the alternating rhythm after Macallan (img-left) */}
+          {brands.map((brand, i) => {
+            const isReversed = i % 2 === 0; // Yaksha (i=0) → text-left, continuing the pattern
+            return (
+              <motion.div
+                key={brand.key}
+                className={`brand-row ${isReversed ? "reversed" : ""}`}
+                style={{ "--brand-accent": brand.accent }}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
+              >
+                <div className="brand-row-glow" />
+
+                <Row className="align-items-center g-5">
+                  <Col md={6} className={isReversed ? "order-md-2" : "order-md-1"}>
+                    <motion.div
+                      className="brand-image-frame"
+                      initial={{ opacity: 0, scale: 0.92 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true, amount: 0.3 }}
+                      transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
+                      whileHover={{ scale: 1.03 }}
+                    >
+                      <img
+                        src={brand.image}
+                        alt={brand.name}
+                        className="brand-image"
+                        loading="lazy"
+                      />
+                    </motion.div>
+                  </Col>
+
+                  <Col md={6} className={isReversed ? "order-md-1" : "order-md-2"}>
+                    <motion.div
+                      className={`brand-text-block ${isReversed ? "align-right" : ""}`}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.3 }}
+                      transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
+                    >
+                      <span className="brand-category">{brand.category}</span>
+                      <h3 className="brand-name">{brand.name}</h3>
+                      <p className="brand-description">{brand.desc}</p>
+                    </motion.div>
+                  </Col>
+                </Row>
+              </motion.div>
+            );
+          })}
         </Container>
       </section>
 

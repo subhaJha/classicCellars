@@ -90,11 +90,7 @@
 }
 
 .service-row.reversed .service-row-points {
-  align-items: flex-end;
-}
-
-.service-row.reversed .service-row-points li {
-  flex-direction: row-reverse;
+  justify-content: flex-end;
 }
 
 .service-row-number {
@@ -264,14 +260,6 @@
     gap: 16px;
   }
 
-  .service-row.reversed .service-row-points {
-    align-items: flex-start;
-  }
-
-  .service-row.reversed .service-row-points li {
-    flex-direction: row;
-  }
-
   .service-row-number {
     font-size: 2.8rem;
     min-width: auto;
@@ -283,6 +271,10 @@
 
   .service-row.reversed p {
     margin-left: 0;
+  }
+
+  .service-row.reversed .service-row-points {
+    justify-content: flex-start;
   }
 
   .included-grid {
