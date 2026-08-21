@@ -4,7 +4,7 @@ import { NavLink } from "react-router-dom";
 import "../styles/navbar.css";
 
 // IMPORT LOGO
-import logo from "../assets/logo1.png";
+import logo from "../assets/cclogo.png";
 
 export default function MainNavbar() {
   const [expanded, setExpanded] = useState(false);
@@ -29,14 +29,14 @@ export default function MainNavbar() {
         >
           <img
             src={logo}
-            alt="Eastern Spiritz"
+            alt="Classic Cellars"
             className="brand-logo"
           />
         </Navbar.Brand>
 
         <Navbar.Toggle
           aria-controls="main-navbar-nav"
-          onClick={() => setExpanded(prev => !prev)}
+          onClick={() => setExpanded((prev) => !prev)}
         />
 
         <Navbar.Collapse id="main-navbar-nav">

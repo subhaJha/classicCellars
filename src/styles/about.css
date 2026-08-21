@@ -1,42 +1,372 @@
-.about-section {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  padding: 100px 0;
-  background: #ffffff;
+:root {
+  --navy: #0d1b3d;
+  --navy-deep: #081326;
+  --gold: #c9a24d;
+  --gold-light: #e0c07f;
+  --off-white: #f9f8f6;
 }
 
-.about-section h1 {
-  font-size: 2.5rem;
+/* ===== PAGE HEADER ===== */
+.about-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 160px 0 100px;
+  background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 55%, #10254f 100%);
+  color: #fff;
+}
+
+.about-hero-orb {
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+  opacity: 0.22;
+  filter: blur(100px);
+  top: -140px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.about-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
   font-weight: 600;
-  margin-bottom: 20px;
+  margin-bottom: 10px;
+}
+
+.section-eyebrow.light {
+  color: var(--gold-light);
+}
+
+.about-hero-title {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
+
+.about-hero-subtitle {
+  font-family: "Poppins", sans-serif;
+  font-weight: 300;
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ===== SECTIONS ===== */
+.about-section {
+  padding: 100px 0;
+}
+
+.light-bg {
+  background: var(--off-white);
+}
+
+.about-section h2 {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.3;
+  margin-bottom: 18px;
 }
 
 .about-section p {
+  font-family: "Poppins", sans-serif;
+  font-weight: 300;
   font-size: 1rem;
-  line-height: 1.7;
-  color: #333;
-  margin-bottom: 15px;
+  line-height: 1.75;
+  color: #444;
+  margin-bottom: 16px;
 }
 
-/* IMAGE */
+.section-heading-block {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+/* ===== IMAGE ===== */
+.about-image-wrap {
+  position: relative;
+}
+
 .about-image {
   width: 100%;
   max-width: 520px;
   display: block;
-  margin: auto;
-  border-radius: 16px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  margin: 0 auto;
+  border-radius: 10px;
+  box-shadow: 0 25px 50px rgba(13, 27, 61, 0.18);
 }
 
-/* MOBILE */
+.about-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 6%;
+  background: var(--navy);
+  color: var(--gold-light);
+  font-family: "Poppins", sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  padding: 10px 18px;
+  border-radius: 6px;
+  box-shadow: 0 10px 24px rgba(13, 27, 61, 0.3);
+}
+
+/* ===== MISSION / VISION ===== */
+.mv-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 40px 32px;
+  height: 100%;
+  border: 1px solid rgba(13, 27, 61, 0.06);
+  box-shadow: 0 8px 24px rgba(13, 27, 61, 0.05);
+}
+
+.mv-icon {
+  font-size: 1.8rem;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.mv-card h5 {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.mv-card p {
+  font-family: "Poppins", sans-serif;
+  font-weight: 300;
+  color: #555;
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* ===== VALUES GRID ===== */
+.value-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 32px 24px;
+  height: 100%;
+  text-align: left;
+  border: 1px solid rgba(13, 27, 61, 0.06);
+  box-shadow: 0 8px 24px rgba(13, 27, 61, 0.05);
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.value-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--navy), var(--gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.value-card:hover::before {
+  transform: scaleX(1);
+}
+
+.value-card:hover {
+  box-shadow: 0 18px 40px rgba(13, 27, 61, 0.12);
+  border-color: rgba(201, 162, 77, 0.3);
+}
+
+.value-icon {
+  font-size: 1.7rem;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.value-card h6 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.value-card p {
+  font-family: "Poppins", sans-serif;
+  font-weight: 300;
+  font-size: 0.88rem;
+  color: #666;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ===== TIMELINE ===== */
+.timeline {
+  max-width: 780px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 23px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--gold), rgba(201, 162, 77, 0.15));
+}
+
+.timeline-item {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 44px;
+  position: relative;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-marker {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  box-shadow: 0 6px 16px rgba(13, 27, 61, 0.25);
+}
+
+.timeline-marker span {
+  font-family: "Playfair Display", serif;
+  color: var(--gold-light);
+  font-weight: 700;
+}
+
+.timeline-content {
+  background: #fff;
+  border-radius: 10px;
+  padding: 22px 26px;
+  flex: 1;
+  border: 1px solid rgba(13, 27, 61, 0.06);
+  box-shadow: 0 8px 20px rgba(13, 27, 61, 0.05);
+}
+
+.timeline-tag {
+  display: inline-block;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.timeline-content h6 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.timeline-content p {
+  font-family: "Poppins", sans-serif;
+  font-weight: 300;
+  font-size: 0.9rem;
+  color: #666;
+  margin: 0;
+  line-height: 1.65;
+}
+
+/* ===== CTA ===== */
+.about-cta {
+  padding: 90px 0;
+  background: linear-gradient(135deg, var(--navy-deep), var(--navy));
+  color: #fff;
+}
+
+.about-cta h3 {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.about-cta p {
+  font-family: "Poppins", sans-serif;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 26px;
+}
+
+.cta-btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  padding: 13px 32px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: none !important;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%) !important;
+  color: var(--navy-deep) !important;
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(201, 162, 77, 0.4);
+}
+
+/* ===== MOBILE ===== */
 @media (max-width: 768px) {
-  .about-section {
-    padding: 70px 0;
-    text-align: center;
+  .about-hero {
+    padding: 130px 0 70px;
   }
 
-  .about-image {
-    max-width: 100%;
+  .about-hero-title {
+    font-size: 2.2rem;
+  }
+
+  .about-badge {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: -14px;
+  }
+
+  .timeline::before {
+    left: 19px;
+  }
+
+  .timeline-marker {
+    width: 40px;
+    height: 40px;
+  }
+
+  .about-cta h3 {
+    font-size: 1.6rem;
   }
 }

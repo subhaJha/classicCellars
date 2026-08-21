@@ -1,147 +1,361 @@
-/* ================= BRAND PAGE ================= */
-
-.brands-page {
-  background: linear-gradient(180deg, #ffffff, #f4f4f4);
+:root {
+  --navy: #0d1b3d;
+  --navy-deep: #081326;
+  --gold: #c9a24d;
+  --gold-light: #e0c07f;
+  --off-white: #f9f8f6;
 }
 
-/* Spacing between brand sections */
-.brand-row {
-  padding: 80px 0;
+/* ===== PAGE HEADER ===== */
+.brands-hero {
   position: relative;
+  overflow: hidden;
+  padding: 160px 0 100px;
+  background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 55%, #10254f 100%);
+  color: #fff;
 }
 
-/* Soft divider line between brands */
-.brand-row:not(:last-child)::after {
-  content: "";
+.brands-hero-orb {
   position: absolute;
-  bottom: 0;
-  left: 10%;
-  width: 80%;
-  height: 1px;
-  background: linear-gradient(
-    to right,
-    transparent,
-    rgba(201, 162, 77, 0.35),
-    transparent
-  );
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+  opacity: 0.2;
+  filter: blur(100px);
+  top: -140px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
-/* ================= BRAND IMAGE ================= */
+.brands-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.section-eyebrow.light {
+  color: var(--gold-light);
+}
+
+.brands-hero-title {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
+
+.brands-hero-subtitle {
+  font-family: "Poppins", sans-serif;
+  font-weight: 300;
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ===== SECTION ===== */
+.brands-section {
+  background: linear-gradient(180deg, #ffffff, var(--off-white));
+  padding: 100px 0 40px;
+}
+
+/* ===== BRAND ROW ===== */
+.brand-row {
+  position: relative;
+  padding: 70px 0;
+  border-bottom: 1px solid rgba(13, 27, 61, 0.08);
+}
+
+.brand-row:last-child {
+  border-bottom: none;
+}
+
+.brand-row.reversed .row {
+  flex-direction: row-reverse;
+}
+
+.brand-row-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--brand-accent, var(--gold)) 0%, transparent 70%);
+  opacity: 0.05;
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.brand-row .row {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== REGULAR BRAND IMAGE ===== */
+.brand-image-frame {
+  display: flex;
+  justify-content: center;
+  will-change: transform;
+}
 
 .brand-image {
   width: 100%;
-  max-width: 420px;
-  margin: auto;
+  max-width: 380px;
   display: block;
-  transition: transform 0.6s ease, filter 0.6s ease;
-  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.18));
-  animation: floatBottle 6s ease-in-out infinite;
+  filter: drop-shadow(0 20px 40px rgba(13, 27, 61, 0.18));
 }
 
-/* Hover polish */
-.brand-image:hover {
-  transform: scale(1.05) rotate(-1deg);
-  filter: drop-shadow(0 30px 55px rgba(0, 0, 0, 0.25));
-}
-
-/* Gentle floating motion */
-@keyframes floatBottle {
-  0% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
-  100% {
-    transform: translateY(0);
-  }
-}
-
-/* ================= BRAND TEXT ================= */
-
-.brand-name {
-  font-size: 2.2rem;
-  font-weight: 600;
-  margin-bottom: 6px;
-  letter-spacing: -0.5px;
-  position: relative;
-}
-
-/* Gold underline accent */
-.brand-name::after {
-  content: "";
-  display: block;
-  width: 60px;
-  height: 3px;
-  background: #c9a24d;
-  margin-top: 8px;
-}
-
-/* Category badge */
+/* ===== TEXT ===== */
 .brand-category {
   display: inline-block;
-  margin-top: 12px;
-  margin-bottom: 18px;
-  padding: 6px 14px;
-  font-size: 0.85rem;
-  letter-spacing: 1px;
+  margin-bottom: 14px;
+  padding: 6px 16px;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
   background: rgba(201, 162, 77, 0.12);
-  color: #7a5a18;
+  color: #8a6a25;
   border-radius: 20px;
 }
 
-/* Description */
+.brand-category.featured {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--navy-deep);
+}
+
+.brand-name {
+  font-family: "Playfair Display", serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.brand-name::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  margin-top: 12px;
+  border-radius: 2px;
+}
+
 .brand-description {
-  font-size: 1.05rem;
+  font-family: "Poppins", sans-serif;
+  font-weight: 300;
+  font-size: 1rem;
   line-height: 1.8;
   color: #444;
-  max-width: 520px;
+  max-width: 480px;
 }
 
-/* ================= BRAND COLOR THEMES ================= */
-
-/* Yaksha – Warm Whiskey */
-.brand-row:nth-of-type(1) {
-  background: linear-gradient(
-    135deg,
-    rgba(120, 70, 20, 0.06),
-    rgba(255, 255, 255, 0)
-  );
+/* ===== MACALLAN — featured showcase ===== */
+.macallan-row {
+  padding: 90px 0;
 }
 
-/* Salty Nerd – Cool Vodka */
-.brand-row:nth-of-type(2) {
-  background: linear-gradient(
-    135deg,
-    rgba(40, 90, 130, 0.06),
-    rgba(255, 255, 255, 0)
-  );
+.macallan-glow {
+  opacity: 0.08;
+  width: 580px;
+  height: 580px;
 }
 
-/* Cherrapunji – Craft Gin */
-.brand-row:nth-of-type(3) {
-  background: linear-gradient(
-    135deg,
-    rgba(30, 110, 90, 0.06),
-    rgba(255, 255, 255, 0)
-  );
+.macallan-showcase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-/* ================= RESPONSIVE ================= */
+/* main framed image area — fixed square ratio, no layout jump between swaps */
+.macallan-frame-inner {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(160deg, rgba(13, 27, 61, 0.04), rgba(201, 162, 77, 0.08));
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
+.macallan-image {
+  width: 60%;
+  height: 85%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 20px 40px rgba(13, 27, 61, 0.25));
+  position: absolute;
+  bottom: 8%;
+  left: 20%;
+  transform: translateX(-50%);
+}
+
+/* gold corner brackets — gallery/museum-label detail */
+.macallan-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--gold);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.macallan-corner.tl { top: 14px; left: 14px; border-right: none; border-bottom: none; }
+.macallan-corner.tr { top: 14px; right: 14px; border-left: none; border-bottom: none; }
+.macallan-corner.bl { bottom: 14px; left: 14px; border-right: none; border-top: none; }
+.macallan-corner.br { bottom: 14px; right: 14px; border-left: none; border-top: none; }
+
+/* thumbnail strip */
+.macallan-thumbs {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.macallan-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background: #fff;
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.55;
+  transition: opacity 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.macallan-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.macallan-thumb:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.macallan-thumb.active {
+  opacity: 1;
+  border-color: var(--gold);
+  box-shadow: 0 6px 16px rgba(201, 162, 77, 0.25);
+}
+
+/* ===== CTA ===== */
+.brands-cta {
+  padding: 90px 0;
+  background: linear-gradient(135deg, var(--navy-deep), var(--navy));
+  color: #fff;
+}
+
+.brands-cta h3 {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.brands-cta p {
+  font-family: "Poppins", sans-serif;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 26px;
+}
+
+.cta-btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  padding: 13px 32px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: none !important;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%) !important;
+  color: var(--navy-deep) !important;
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(201, 162, 77, 0.4);
+}
+
+/* ===== MOBILE ===== */
 @media (max-width: 768px) {
+  .brands-hero {
+    padding: 130px 0 70px;
+  }
+
+  .brands-hero-title {
+    font-size: 2.2rem;
+  }
+
   .brand-row {
-    padding: 60px 0;
+    padding: 50px 0;
     text-align: center;
   }
 
+  .brand-row.reversed .row {
+    flex-direction: column;
+  }
+
   .brand-description {
-    margin: auto;
+    margin: 0 auto;
   }
 
   .brand-name::after {
     margin-left: auto;
     margin-right: auto;
+  }
+
+  .macallan-frame-inner {
+    max-width: 280px;
+  }
+  .macallan-frame-inner::after {
+  content: "";
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 45%;
+  height: 14px;
+  background: radial-gradient(ellipse, rgba(13, 27, 61, 0.15), transparent 70%);
+  border-radius: 50%;
+  z-index: 0;
+}
+
+  .macallan-thumb {
+    width: 46px;
+    height: 46px;
   }
 }
